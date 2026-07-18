@@ -1,0 +1,41 @@
+@use "@/app/styles/tokens" as var;
+
+.page-state {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 640px);
+  margin: var.$space-10 auto;
+  padding: var.$space-10 var.$space-5;
+  border: 1px solid var.$color-border;
+  border-radius: var.$radius;
+  text-align: center;
+
+  &--compact {
+    margin-block: var.$space-6;
+    padding-block: var.$space-8;
+  }
+
+  &__icon {
+    margin-bottom: var.$space-4;
+    color: var.$color-primary;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var.$font-size-xl;
+  }
+
+  &__description {
+    max-width: 480px;
+    margin: var.$space-2 0 0;
+    color: var.$color-muted;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var.$space-3;
+    justify-content: center;
+    margin-top: var.$space-6;
+  }
+}

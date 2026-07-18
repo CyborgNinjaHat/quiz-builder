@@ -1,0 +1,36 @@
+@use "@/app/styles/mixins" as mix;
+@use "@/app/styles/tokens" as var;
+
+.create-quiz-page {
+  display: grid;
+  gap: var.$space-6;
+
+  &__back {
+    @include mix.back-link;
+  }
+
+  &__header {
+    max-width: 680px;
+  }
+
+  &__eyebrow {
+    margin: 0 0 var.$space-2;
+    font-size: var.$font-size-xs;
+    font-weight: 700;
+    color: var.$color-primary;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var.$font-size-2xl;
+  }
+
+  &__description {
+    margin: var.$space-3 0 0;
+    color: var.$color-muted;
+  }
+
+  @include mix.on-tablet {
+    gap: var.$space-8;
+  }
+}

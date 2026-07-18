@@ -1,0 +1,142 @@
+@use "@/app/styles/mixins" as mix;
+@use "@/app/styles/tokens" as var;
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  &__main {
+    @include mix.page-container;
+
+    flex: 1;
+    padding-block: var.$space-8 var.$space-16;
+  }
+
+  @include mix.on-tablet {
+    &__main {
+      padding-top: var.$space-12;
+    }
+  }
+}
+
+.site-header {
+  border-bottom: 1px solid var.$color-border;
+  background: var.$color-background;
+
+  &__inner {
+    @include mix.page-container;
+
+    display: flex;
+    gap: var.$space-4;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 68px;
+  }
+
+  &__brand,
+  &__link {
+    display: inline-flex;
+    gap: var.$space-2;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:focus-visible {
+      @include mix.focus-ring;
+    }
+  }
+
+  &__brand {
+    color: var.$color-text;
+  }
+
+  &__brand-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var.$radius;
+    color: var.$color-background;
+    background: var.$color-text;
+  }
+
+  &__brand-text,
+  &__link-label {
+    display: none;
+  }
+
+  &__nav {
+    display: flex;
+    gap: var.$space-2;
+  }
+
+  &__link {
+    justify-content: center;
+    padding-inline: var.$space-3;
+    border-radius: var.$radius;
+    font-size: var.$font-size-xs;
+    color: var.$color-muted;
+
+    &:hover,
+    &--active {
+      color: var.$color-primary;
+    }
+
+    &--primary {
+      color: var.$color-background;
+      background: var.$color-primary;
+
+      &:hover,
+      &.site-header__link--active {
+        color: var.$color-background;
+      }
+    }
+  }
+
+  @include mix.on-tablet {
+    &__brand-text,
+    &__link-label {
+      display: inline;
+    }
+
+    &__link {
+      padding-inline: var.$space-4;
+      font-size: var.$font-size-sm;
+    }
+  }
+}
+
+.site-footer {
+  border-top: 1px solid var.$color-border;
+
+  &__inner {
+    @include mix.page-container;
+
+    display: flex;
+    flex-direction: column;
+    gap: var.$space-1;
+    padding-block: var.$space-6;
+  }
+
+  &__brand,
+  &__note {
+    font-size: var.$font-size-xs;
+  }
+
+  &__brand {
+    font-weight: 700;
+  }
+
+  &__note {
+    color: var.$color-muted;
+  }
+
+  @include mix.on-tablet {
+    &__inner {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+}

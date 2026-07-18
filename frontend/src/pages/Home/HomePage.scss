@@ -1,0 +1,103 @@
+@use "@/app/styles/mixins" as mix;
+@use "@/app/styles/tokens" as var;
+
+.home-page {
+  display: grid;
+  gap: var.$space-10;
+}
+
+.home-hero {
+  max-width: 680px;
+  padding-top: var.$space-5;
+
+  &__eyebrow {
+    margin: 0 0 var.$space-2;
+    font-size: var.$font-size-sm;
+    font-weight: 700;
+    color: var.$color-primary;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var.$font-size-2xl;
+    line-height: 1.2;
+  }
+
+  &__description {
+    margin: var.$space-4 0 0;
+    font-size: var.$font-size-md;
+    color: var.$color-muted;
+  }
+
+  @include mix.on-tablet {
+    padding-top: var.$space-10;
+
+    &__title {
+      font-size: var.$font-size-hero;
+    }
+  }
+}
+
+.home-actions {
+  display: grid;
+  gap: var.$space-4;
+
+  @include mix.on-tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.home-action {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var.$space-4;
+  min-height: 180px;
+  padding: var.$space-5;
+  border: 1px solid var.$color-border;
+  border-radius: var.$radius;
+  color: var.$color-text;
+  text-decoration: none;
+  background: var.$color-background;
+
+  &:hover {
+    border-color: var.$color-primary;
+  }
+
+  &:focus-visible {
+    @include mix.focus-ring;
+  }
+
+  &__icon {
+    color: var.$color-primary;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__label,
+  &__description {
+    color: var.$color-muted;
+  }
+
+  &__label {
+    font-size: var.$font-size-xs;
+    font-weight: 700;
+  }
+
+  &__title {
+    margin-top: var.$space-2;
+    font-size: var.$font-size-xl;
+    font-weight: 700;
+  }
+
+  &__description {
+    margin-top: var.$space-3;
+    font-size: var.$font-size-sm;
+  }
+
+  &__arrow {
+    margin-top: var.$space-1;
+  }
+}

@@ -1,0 +1,129 @@
+@use "@/app/styles/mixins" as mix;
+@use "@/app/styles/tokens" as var;
+
+.quiz-form {
+  display: grid;
+  gap: var.$space-8;
+
+  &__details,
+  &__questions-section,
+  &__field,
+  &__question-list {
+    display: grid;
+  }
+
+  &__details,
+  &__questions-section {
+    gap: var.$space-6;
+  }
+
+  &__details,
+  &__submit-area {
+    padding: var.$space-5;
+    border: 1px solid var.$color-border;
+    border-radius: var.$radius;
+  }
+
+  &__submit-description {
+    color: var.$color-muted;
+  }
+
+  &__field {
+    gap: var.$space-2;
+  }
+
+  &__label {
+    font-weight: 700;
+  }
+
+  &__input {
+    width: 100%;
+    min-height: 48px;
+    padding-inline: var.$space-4;
+    border: 1px solid var.$color-border;
+    border-radius: var.$radius;
+    color: var.$color-text;
+    background: var.$color-background;
+
+    &:focus {
+      border-color: var.$color-primary;
+      outline: 0;
+    }
+
+    &--error {
+      border-color: var.$color-danger;
+    }
+  }
+
+  &__error,
+  &__question-error,
+  &__server-error {
+    margin: 0;
+    font-size: var.$font-size-xs;
+    color: var.$color-danger;
+  }
+
+  &__question-list {
+    gap: var.$space-5;
+  }
+
+  &__question-error,
+  &__server-error {
+    padding: var.$space-3 var.$space-4;
+    border: 1px solid var.$color-danger;
+    border-radius: var.$radius;
+  }
+
+  &__submit-area {
+    display: flex;
+    flex-direction: column;
+    gap: var.$space-5;
+  }
+
+  &__submit-copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__submit-title {
+    font-size: var.$font-size-md;
+  }
+
+  &__submit-description {
+    margin-top: var.$space-1;
+    font-size: var.$font-size-xs;
+  }
+
+  &__submit {
+    cursor: pointer;
+    display: inline-flex;
+    gap: var.$space-2;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding-inline: var.$space-5;
+    border: 0;
+    border-radius: var.$radius;
+    font-weight: 700;
+    color: var.$color-background;
+    background: var.$color-primary;
+
+    &:focus-visible {
+      @include mix.focus-ring;
+    }
+  }
+
+  @include mix.on-tablet {
+    &__details {
+      grid-template-columns: minmax(220px, 0.6fr) minmax(0, 1fr);
+      align-items: start;
+      padding: var.$space-6;
+    }
+
+    &__submit-area {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+}

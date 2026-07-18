@@ -1,0 +1,28 @@
+@use "@/app/styles/tokens" as var;
+
+.section-heading {
+  display: flex;
+  gap: var.$space-4;
+  align-items: flex-start;
+
+  &__step {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var.$color-border;
+    border-radius: var.$radius;
+    font-weight: 700;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var.$font-size-xl;
+  }
+
+  &__description {
+    margin: var.$space-1 0 0;
+    color: var.$color-muted;
+  }
+}

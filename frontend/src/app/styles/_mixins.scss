@@ -1,0 +1,59 @@
+@use "tokens" as var;
+
+@mixin on-tablet {
+  @media (width >= var.$tablet-min-width) {
+    @content;
+  }
+}
+
+@mixin page-container {
+  width: min(100% - 32px, var.$container-width);
+  margin-inline: auto;
+
+  @include on-tablet {
+    width: min(100% - 48px, var.$container-width);
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid var.$color-primary;
+  outline-offset: 2px;
+}
+
+@mixin page-action {
+  cursor: pointer;
+  display: inline-flex;
+  gap: var.$space-2;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: var.$space-4;
+  border: 1px solid var.$color-primary;
+  border-radius: var.$radius;
+  font-weight: 700;
+  color: var.$color-background;
+  text-decoration: none;
+  background: var.$color-primary;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+@mixin back-link {
+  display: inline-flex;
+  gap: var.$space-2;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  color: var.$color-muted;
+  text-decoration: none;
+
+  &:hover {
+    color: var.$color-text;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

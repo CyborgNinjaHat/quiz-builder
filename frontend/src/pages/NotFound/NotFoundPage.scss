@@ -1,0 +1,7 @@
+@use "@/app/styles/mixins" as mix;
+
+.not-found-page {
+  &__action {
+    @include mix.page-action;
+  }
+}

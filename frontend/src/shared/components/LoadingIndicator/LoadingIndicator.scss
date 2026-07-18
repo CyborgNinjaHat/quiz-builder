@@ -1,0 +1,19 @@
+@use "@/app/styles/tokens" as var;
+
+.loading-indicator {
+  display: flex;
+  gap: var.$space-3;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  color: var.$color-muted;
+
+  &__spinner {
+    color: var.$color-primary;
+  }
+
+  &__label {
+    font-size: var.$font-size-sm;
+    font-weight: 700;
+  }
+}

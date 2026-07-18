@@ -1,0 +1,96 @@
+@use "@/app/styles/mixins" as mix;
+@use "@/app/styles/tokens" as var;
+
+.question-chooser {
+  padding: var.$space-5;
+  border: 1px solid var.$color-border;
+  border-radius: var.$radius;
+
+  &__heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var.$space-4;
+  }
+
+  &__title,
+  &__button-title {
+    font-weight: 700;
+  }
+
+  &__title {
+    font-size: var.$font-size-md;
+  }
+
+  &__hint,
+  &__button-description {
+    font-size: var.$font-size-xs;
+    color: var.$color-muted;
+  }
+
+  &__options {
+    display: grid;
+    gap: var.$space-3;
+  }
+
+  &__button {
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var.$space-3;
+    align-items: center;
+    min-height: 64px;
+    padding: var.$space-3;
+    border: 1px solid var.$color-border;
+    border-radius: var.$radius;
+    text-align: left;
+    background: var.$color-background;
+
+    &:hover {
+      border-color: var.$color-primary;
+    }
+
+    &:focus-visible {
+      @include mix.focus-ring;
+    }
+  }
+
+  &__icon {
+    color: var.$color-primary;
+  }
+
+  &__button-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__button-description {
+    display: none;
+    margin-top: var.$space-1;
+  }
+
+  &__plus {
+    color: var.$color-muted;
+  }
+
+  @include mix.on-tablet {
+    &__options {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    &__button {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      min-height: 104px;
+      padding: var.$space-4;
+    }
+
+    &__button-description {
+      display: block;
+    }
+
+    &__plus {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,253 @@
+@use "@/app/styles/mixins" as mix;
+@use "@/app/styles/tokens" as var;
+
+.question-editor {
+  padding: var.$space-5;
+  border: 1px solid var.$color-border;
+  border-radius: var.$radius;
+
+  &__header,
+  &__identity,
+  &__type,
+  &__remove,
+  &__radio-option,
+  &__correct-toggle,
+  &__add-option {
+    display: flex;
+    align-items: center;
+  }
+
+  &__header {
+    justify-content: space-between;
+    margin-bottom: var.$space-5;
+    padding-bottom: var.$space-4;
+    border-bottom: 1px solid var.$color-border;
+  }
+
+  &__identity,
+  &__type,
+  &__remove,
+  &__add-option {
+    gap: var.$space-2;
+  }
+
+  &__index,
+  &__type,
+  &__error,
+  &__help,
+  &__option-label,
+  &__correct-toggle {
+    font-size: var.$font-size-xs;
+  }
+
+  &__index,
+  &__type {
+    font-weight: 700;
+  }
+
+  &__type {
+    color: var.$color-primary;
+  }
+
+  &__remove,
+  &__add-option,
+  &__remove-option {
+    cursor: pointer;
+    min-height: 44px;
+    border: 1px solid var.$color-border;
+    border-radius: var.$radius;
+    background: var.$color-background;
+
+    &:focus-visible {
+      @include mix.focus-ring;
+    }
+  }
+
+  &__remove {
+    justify-content: center;
+    min-width: 44px;
+    padding-inline: var.$space-3;
+    color: var.$color-muted;
+
+    &:hover {
+      color: var.$color-danger;
+    }
+  }
+
+  &__remove-label {
+    display: none;
+  }
+
+  &__field,
+  &__fieldset,
+  &__option-field {
+    display: grid;
+    gap: var.$space-2;
+  }
+
+  &__field--answer,
+  &__fieldset {
+    margin-top: var.$space-5;
+  }
+
+  &__fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__label,
+  &__legend,
+  &__radio-label {
+    font-weight: 700;
+  }
+
+  &__textarea,
+  &__input {
+    width: 100%;
+    padding: var.$space-3 var.$space-4;
+    border: 1px solid var.$color-border;
+    border-radius: var.$radius;
+    color: var.$color-text;
+    background: var.$color-background;
+
+    &:focus {
+      border-color: var.$color-primary;
+      outline: 0;
+    }
+
+    &--error {
+      border-color: var.$color-danger;
+    }
+  }
+
+  &__textarea {
+    resize: vertical;
+    min-height: 96px;
+  }
+
+  &__input {
+    min-height: 48px;
+  }
+
+  &__error {
+    margin: 0;
+    color: var.$color-danger;
+
+    &--summary {
+      margin-top: var.$space-2;
+    }
+  }
+
+  &__radio-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var.$space-3;
+  }
+
+  &__radio-option {
+    cursor: pointer;
+    gap: var.$space-3;
+    min-height: 48px;
+    padding-inline: var.$space-4;
+    border: 1px solid var.$color-border;
+    border-radius: var.$radius;
+  }
+
+  &__control {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var.$color-primary;
+
+    &:focus-visible {
+      @include mix.focus-ring;
+    }
+  }
+
+  &__options-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var.$space-3;
+    margin-bottom: var.$space-2;
+  }
+
+  &__help {
+    margin: var.$space-1 0 0;
+    color: var.$color-muted;
+  }
+
+  &__add-option {
+    justify-content: center;
+    padding-inline: var.$space-3;
+    font-weight: 700;
+    color: var.$color-primary;
+  }
+
+  &__options {
+    display: grid;
+    gap: var.$space-4;
+  }
+
+  &__option {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: var.$space-3;
+    align-items: start;
+  }
+
+  &__correct-toggle {
+    cursor: pointer;
+    gap: var.$space-2;
+    min-height: 48px;
+    margin-top: 24px;
+    color: var.$color-muted;
+  }
+
+  &__option-label {
+    color: var.$color-muted;
+  }
+
+  &__option-input-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: var.$space-2;
+    align-items: start;
+  }
+
+  &__remove-option {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 48px;
+    padding: 0;
+    color: var.$color-muted;
+
+    &:hover:not(:disabled) {
+      color: var.$color-danger;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+    }
+  }
+
+  @include mix.on-tablet {
+    padding: var.$space-6;
+
+    &__remove-label {
+      display: inline;
+    }
+
+    &__options-heading {
+      flex-direction: row;
+      align-items: start;
+      justify-content: space-between;
+    }
+
+    &__option {
+      grid-template-columns: 104px minmax(0, 1fr);
+    }
+  }
+}

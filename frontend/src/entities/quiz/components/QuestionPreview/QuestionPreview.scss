@@ -1,0 +1,106 @@
+@use "@/app/styles/mixins" as mix;
+@use "@/app/styles/tokens" as var;
+
+.question-preview {
+  padding: var.$space-5;
+  border: 1px solid var.$color-border;
+  border-radius: var.$radius;
+
+  &__heading {
+    display: flex;
+    gap: var.$space-3;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__number,
+  &__type,
+  &__answer-label,
+  &__correct-label {
+    font-size: var.$font-size-xs;
+    font-weight: 700;
+  }
+
+  &__number,
+  &__answer-label {
+    color: var.$color-muted;
+  }
+
+  &__type,
+  &__correct-label {
+    display: inline-flex;
+    gap: var.$space-2;
+    align-items: center;
+    color: var.$color-success;
+  }
+
+  &__text {
+    margin: var.$space-5 0 0;
+    font-size: var.$font-size-lg;
+    line-height: 1.4;
+  }
+
+  &__options {
+    display: grid;
+    gap: var.$space-3;
+    margin-top: var.$space-5;
+
+    &--inline {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__option {
+    display: flex;
+    gap: var.$space-3;
+    align-items: center;
+    min-height: 48px;
+    padding: var.$space-3 var.$space-4;
+    border: 1px solid var.$color-border;
+    border-radius: var.$radius;
+
+    &--correct {
+      border-color: var.$color-success;
+    }
+  }
+
+  &__control {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var.$color-success;
+  }
+
+  &__correct-label {
+    margin-left: auto;
+  }
+
+  &__empty {
+    margin: 0;
+    color: var.$color-muted;
+  }
+
+  &__answer {
+    display: grid;
+    gap: var.$space-2;
+    margin-top: var.$space-5;
+  }
+
+  &__answer-input {
+    width: 100%;
+    min-height: 48px;
+    padding-inline: var.$space-4;
+    border: 1px solid var.$color-success;
+    border-radius: var.$radius;
+    color: var.$color-text;
+    background: var.$color-background;
+  }
+
+  @include mix.on-tablet {
+    padding: var.$space-6;
+
+    &__text {
+      font-size: var.$font-size-xl;
+    }
+  }
+}
